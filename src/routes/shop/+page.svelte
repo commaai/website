@@ -347,10 +347,11 @@
       & hgroup {
         margin-bottom: 2rem;
 
-        & span {
+        & > span {
           display: block;
 
           & .strikethrough-price {
+            display: block;
             text-decoration: line-through;
           }
 
