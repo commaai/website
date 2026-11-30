@@ -200,11 +200,14 @@
       color: rgba(0, 0, 0, 0.6);
     }
 
+    /* inline flow rather than flex, so the line wraps and aligns with the parent's text-align */
     &.inline {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 0.25em;
+      display: block;
+
+      & .lead,
+      & .rest {
+        display: inline-block;
+      }
 
       & .rest {
         min-height: 0;
