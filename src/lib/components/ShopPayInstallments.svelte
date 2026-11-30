@@ -200,7 +200,6 @@
       color: rgba(0, 0, 0, 0.6);
     }
 
-    /* inline flow rather than flex, so the line wraps and aligns with the parent's text-align */
     &.inline {
       display: block;
 
