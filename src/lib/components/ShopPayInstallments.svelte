@@ -22,7 +22,7 @@
       width: auto;
       height: min(14px, calc(var(--size) * 1.15));
     }
-    :host([data-split]) #shopify-installments-cta { padding-right: 0; }
+    :host([data-split]) #shopify-installments-cta { padding-top: 0; padding-bottom: 0; padding-right: 0; vertical-align: middle; line-height: 1; } /* type deviation: D1, ShopPay shadow DOM; document rules can't reach it */
     :host([data-split]) #shopify-installments-cta svg {
       width: min(20px, calc(var(--size) * 1.45));
       height: min(20px, calc(var(--size) * 1.45));
