@@ -201,10 +201,12 @@
     }
 
     &.inline {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 0.25em;
+      display: block;
+
+      & .lead,
+      & .rest {
+        display: inline-block;
+      }
 
       & .rest {
         min-height: 0;
