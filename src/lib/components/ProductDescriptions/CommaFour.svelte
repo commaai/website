@@ -185,9 +185,6 @@
             </span>
           {:else}
             {usd(priceAfterTradeIn)}
-            {#if showTradeInNote}
-              <span class="was-price type-small type-regular">after trade-in, {usd(priceDueToday)} due today</span>
-            {/if}
           {/if}
         </span>
       </div>
@@ -206,6 +203,10 @@
         </div>
       {/if}
     </div>
+    <p class="trade-in-note type-small" class:invisible={!showTradeInNote}>
+      {usd(discountedPriceDueToday)} due today,
+      {usd(discountedPriceDueToday - FOUR_TRADE_IN_CREDIT)} after trade-in received
+    </p>
 
     <hr />
 
@@ -503,13 +504,16 @@
     --installments-rest-font-size: min(var(--text-sm), 6.8cqw); /* type deviation: D2, D3, container-query fit fed through ShopPay's size API */
   }
 
-  .was-price {
-    margin-top: 0.1em;
-    color: rgba(0, 0, 0, 0.5);
-  }
-
   .pay-now-price {
     font-size: min(var(--text-h2), 20.5cqw); /* type deviation: D2, fits the price to the card via container query */
   }
 
+  .trade-in-note {
+    margin: 0.5rem 0 0;
+    color: rgba(0, 0, 0, 0.6);
+
+    &.invisible {
+      visibility: hidden;
+    }
+  }
 </style>
