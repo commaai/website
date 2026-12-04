@@ -1,22 +1,18 @@
-<script>
-  import { FOUR_PRICE, FOUR_STRIKETHROUGH_PRICE } from '$lib/constants/prices.js';
-</script>
-
 <div class="banner">
   <div class="wrapper">
-    <a href="/shop/comma-four" class="headline type-display type-h4">
-      <strong>BLACK FRIDAY SALE!</strong>
-      <span><span class="discount">${FOUR_STRIKETHROUGH_PRICE - FOUR_PRICE}&nbsp;OFF</span> <span translate="no">COMMA&nbsp;FOUR</span></span>
+    <a href="/shop/chestnut" class="headline type-large">
+      <strong>Big GPU, big models.</strong>
+      <span>Meet chestnut ⟶</span>
     </a>
   </div>
 </div>
 
 <style>
   .banner {
-    color: white;
+    color: black;
     position: relative;
     z-index: 4;
-    background-color: black;
+    background-color: var(--color-card-background-hover);
   }
 
   /* On the desktop home page, float over the top of the full-viewport hero (like the nav) instead of pushing it below the fold.
@@ -44,27 +40,22 @@
   }
 
   .headline {
-    color: white;
+    color: black;
     margin: 0 0.5rem;
     text-decoration: none;
-    /* type deviation: D11, promo line set in a heading role; balance split "BLACK FRIDAY SALE!" at 390 */
-    text-wrap: wrap;
   }
 
   .headline span {
-    color: white;
+    color: black;
     margin-left: 0.35em;
-  }
-
-  .headline > span {
-    display: inline-block;
-  }
-
-  .headline .discount {
-    color: var(--color-sale-red);
-    margin-left: 0;
+    font-weight: 700;
     text-decoration: underline;
-    text-decoration-thickness: 0.13em;
     text-underline-offset: 0.15em;
+    white-space: nowrap;
+  }
+
+  .headline:hover span,
+  .headline:focus-visible span {
+    text-decoration-thickness: 2px;
   }
 </style>

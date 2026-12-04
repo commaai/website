@@ -25,6 +25,7 @@
   import { formatCurrency } from "$lib/utils/currency";
   import { applyReferralDiscount, cartReferralCode, removeReferralDiscount } from '../../../store.js';
   import { createEmailUpdatesForm } from '$lib/email-updates.js';
+  import { REFERRAL_DISCOUNT } from '$lib/utils/referral.js';
 
   export let product;
   let disableBuyButtonText = "SELECT YOUR CAR";
@@ -71,10 +72,9 @@
 
   // Price calculations
   $: priceDueToday = showDiscount ? FOUR_PRICE - NO_HARNESS_DISCOUNT : FOUR_PRICE;
+  $: discountedPriceDueToday = referralCode ? priceDueToday - REFERRAL_DISCOUNT : priceDueToday;
   $: showTradeInNote = tradeInChecked && FOUR_TRADE_IN_CREDIT > 0;
   $: priceAfterTradeIn = showTradeInNote ? priceDueToday - FOUR_TRADE_IN_CREDIT : priceDueToday;
-  // with a trade-in the sale doesn't lower the price, so there's no "was"
-  $: wasPrice = FOUR_STRIKETHROUGH_PRICE && !showTradeInNote ? FOUR_STRIKETHROUGH_PRICE - (showDiscount ? NO_HARNESS_DISCOUNT : 0) : null;
   const usd = (amount) => formatCurrency({ amount, currencyCode: 'USD' }, 0);
 
   $: additionalProductIds = (() => {
@@ -166,7 +166,7 @@
 </script>
 
 <Product {product} {additionalProductIds} {backordered} {beforeAddToCart} {getCartNote} priceOverride={FOUR_PRICE}
-         sale={FOUR_SALE}
+         previousPrice={FOUR_STRIKETHROUGH_PRICE} sale={FOUR_SALE}
          disableBuyButtonText={disableBuyButtonText}
          on:disabledclick={handleDisabledBuyClick}>
   <div slot="shipping"></div>
@@ -178,11 +178,13 @@
       <div class="option-wrap">
         <span class="option-label type-label">Buy now</span>
         <span class="option pay-now-price" class:sale-price={FOUR_SALE} class:type-strong={FOUR_SALE}>
-          {usd(priceAfterTradeIn)}
-          {#if wasPrice}
-            <span class="was-price type-small type-regular">was <s>{usd(wasPrice)}</s></span>
-          {:else if showTradeInNote}
-            <span class="was-price type-small type-regular">after trade-in, {usd(priceDueToday)} due today</span>
+          {#if referralCode}
+            <span class="referral-prices">
+              <s class="original-price">{usd(priceAfterTradeIn)}</s>
+              <span>{usd(priceAfterTradeIn - REFERRAL_DISCOUNT)}</span>
+            </span>
+          {:else}
+            {usd(priceAfterTradeIn)}
           {/if}
         </span>
       </div>
@@ -193,7 +195,7 @@
             <ShopPayInstallments
               split
               variantId={product.variants.nodes[0]?.id}
-              amount={priceDueToday}
+              amount={discountedPriceDueToday}
               onCheckout={handleInstallmentsCheckout}
               bind:timedOut={installmentsTimedOut}
             />
@@ -201,6 +203,10 @@
         </div>
       {/if}
     </div>
+    <p class="trade-in-note type-small" class:invisible={!showTradeInNote}>
+      {usd(discountedPriceDueToday)} due today,
+      {usd(discountedPriceDueToday - FOUR_TRADE_IN_CREDIT)} after trade-in received
+    </p>
 
     <hr />
 
@@ -230,13 +236,10 @@
         </form>
       {/if}
     </div>
-    <CheckboxCard bind:this={checkboxCardRef} title={FOUR_SALE ? `$${FOUR_PRICE - FOUR_TRADE_IN_CREDIT} with trade-in` : `$${FOUR_TRADE_IN_CREDIT} credit with trade-in`} checked={tradeInChecked} onToggle={handleTradeInToggle}
+    <CheckboxCard bind:this={checkboxCardRef} title="${FOUR_TRADE_IN_CREDIT} credit with trade-in" checked={tradeInChecked} onToggle={handleTradeInToggle}
                   disabled={disableBuyButtonText !== null || referralCode} strikethroughTitle={Boolean(referralCode)}>
       {#if referralCode}
         Trade in credit is <b>not available</b> when using a referral code.
-      {:else if FOUR_SALE}
-        Trade in any <span translate="no">comma</span> device, in any condition, and pay ${FOUR_PRICE - FOUR_TRADE_IN_CREDIT}. That's the usual ${FOUR_TRADE_IN_CREDIT + FOUR_STRIKETHROUGH_PRICE - FOUR_PRICE} off ${FOUR_STRIKETHROUGH_PRICE}; it doesn't stack with the sale price.
-        <a href="/shop/comma-four-trade-in">Instructions and Terms</a>
       {:else}
         Get ${FOUR_TRADE_IN_CREDIT} credit when you trade in your old <span translate="no">comma</span> device. Any <span translate="no">comma</span> device, in any condition.
         <a href="/shop/comma-four-trade-in">Instructions and Terms</a>
@@ -244,15 +247,22 @@
     </CheckboxCard>
     {#if referralCode || removedReferralCode}
       <NoteCard
-        title={removedReferralCode ? 'Referral removed' : `Referral: ${referralCode}`}
+        title={removedReferralCode ? 'Referral discount removed' : `$${REFERRAL_DISCOUNT} referral discount applied`}
         icon={GiftIcon}
+        highlightTitle={!removedReferralCode}
       >
+        {#if !removedReferralCode}
+          <div class="referral-message">
+            Your referral discount will be applied to this order at checkout.
+            <a href="https://comma.ai/terms#referral-terms" target="_blank" rel="noopener noreferrer">Terms and conditions</a> apply.
+          </div>
+        {/if}
         <button
           slot="actions"
           class="remove-referral"
           class:undo-referral={removedReferralCode}
           class:type-label={removedReferralCode}
-          aria-label={removedReferralCode ? 'Undo referral removal' : 'Remove referral'}
+          aria-label={removedReferralCode ? 'Undo referral discount removal' : 'Remove referral discount'}
           disabled={updatingReferral}
           on:click={removedReferralCode ? handleUndoReferral : handleRemoveReferral}
         >
@@ -380,6 +390,20 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   }
 
+  .referral-prices {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.2em 0;
+    line-height: 1;
+  }
+
+  .original-price {
+    margin: 0.25em 0.25em 0 0;
+    font-size: 0.5em;
+    white-space: nowrap;
+    color: rgba(0, 0, 0, 0.5);
+  }
+
   .remove-referral {
     width: 1.75rem;
     height: 1.75rem;
@@ -480,12 +504,16 @@
     --installments-rest-font-size: min(var(--text-sm), 6.8cqw); /* type deviation: D2, D3, container-query fit fed through ShopPay's size API */
   }
 
-  .sale-price .was-price {
-    margin-top: 0.1em;
-    color: rgba(0, 0, 0, 0.5);
-  }
-
   .pay-now-price {
     font-size: min(var(--text-h2), 20.5cqw); /* type deviation: D2, fits the price to the card via container query */
+  }
+
+  .trade-in-note {
+    margin: 0.5rem 0 0;
+    color: rgba(0, 0, 0, 0.6);
+
+    &.invisible {
+      visibility: hidden;
+    }
   }
 </style>
