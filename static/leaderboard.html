@@ -161,7 +161,7 @@ twq('config','oaolc');
   }
 
   .signup input {
-    flex: 1 1 0;
+    flex: 1 1 200px;
     max-width: 320px;
     min-width: 0;
     background: #fff;
@@ -225,6 +225,7 @@ We designed these challenges around real problems we've faced while building and
 <h2 class="signup-title">Get new challenges first.</h2>
 <form class="signup" id="signup">
   <input id="signup-email" aria-label="Email address" type="email" autocomplete="email" placeholder="you@example.com" maxlength="256" required>
+  <input id="signup-github" aria-label="GitHub username (optional)" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="GitHub (optional)" maxlength="40">
   <button type="submit">Get notified</button>
 </form>
 <p class="signup-message" id="signup-success" role="status"></p>
@@ -674,7 +675,7 @@ Within that audience, feel free to target a more specific subset, such as Rivian
   const signupSuccess = document.getElementById('signup-success');
   const signupError = document.getElementById('signup-error');
 
-  function subscribe(email) {
+  function subscribe(email, github) {
     return new Promise((resolve, reject) => {
       const callbackName = `mailchimpSignup_${Math.random().toString(36).slice(2, 11)}`;
       const script = document.createElement('script');
@@ -686,6 +687,7 @@ Within that audience, feel free to target a more specific subset, such as Rivian
         c: callbackName,
         'group[54660][32]': '1',  // Events and challenges
       });
+      if (github) params.set('GITHUB', github);
 
       function cleanUp() {
         script.remove();
@@ -721,7 +723,7 @@ Within that audience, feel free to target a more specific subset, such as Rivian
     button.textContent = 'Signing up...';
     signupError.textContent = '';
     try {
-      await subscribe(signupForm.querySelector('#signup-email').value.trim());
+      await subscribe(signupForm.querySelector('#signup-email').value.trim(), signupForm.querySelector('#signup-github').value.trim().replace(/^@/, ''));
       signupForm.hidden = true;
       signupSuccess.textContent = "You're signed up! We'll email you when we launch a new challenge.";
     } catch (error) {
