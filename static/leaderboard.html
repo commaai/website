@@ -137,6 +137,61 @@ twq('config','oaolc');
     mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.2265 42C3.2265 41.0282 3.15054 40.2141 3.26228 39.4294C3.3099 39.0948 3.70043 38.7365 4.01893 38.5344C5.57173 37.5489 7.25857 36.7621 8.70427 35.6319C13.387 31.9708 16.1628 27.1512 16.3145 20.8905C16.3574 19.1128 15.7039 18.6687 14.2108 19.3612C9.90092 21.3604 5.26623 20.1883 2.79277 16.4731C0.0953566 12.421 0.475192 7.0259 3.70716 3.4862C7.83541 -1.03482 14.6281 -1.1701 19.3123 3.14764C22.1182 5.73404 23.4514 9.07362 23.7839 12.8722C24.8985 25.598 18.5156 36.0872 6.89848 40.695C5.74875 41.1508 4.56975 41.5252 3.2265 42Z'/%3E%3C/svg%3E") no-repeat center;
     -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.2265 42C3.2265 41.0282 3.15054 40.2141 3.26228 39.4294C3.3099 39.0948 3.70043 38.7365 4.01893 38.5344C5.57173 37.5489 7.25857 36.7621 8.70427 35.6319C13.387 31.9708 16.1628 27.1512 16.3145 20.8905C16.3574 19.1128 15.7039 18.6687 14.2108 19.3612C9.90092 21.3604 5.26623 20.1883 2.79277 16.4731C0.0953566 12.421 0.475192 7.0259 3.70716 3.4862C7.83541 -1.03482 14.6281 -1.1701 19.3123 3.14764C22.1182 5.73404 23.4514 9.07362 23.7839 12.8722C24.8985 25.598 18.5156 36.0872 6.89848 40.695C5.74875 41.1508 4.56975 41.5252 3.2265 42Z'/%3E%3C/svg%3E") no-repeat center;
   }
+
+  .signup-title {
+    font-size: 1.8em;
+    margin: 0 0 16px;
+  }
+
+  .signup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1.2em;
+  }
+
+  .signup input,
+  .signup button {
+    font: inherit;
+    font-size: 1.2em;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 0;
+    padding: 8px;
+  }
+
+  .signup input {
+    flex: 1 1 200px;
+    max-width: 320px;
+    min-width: 0;
+    background: #fff;
+  }
+
+  .signup input:focus {
+    outline: 2px solid #51ff00;
+    outline-offset: -2px;
+  }
+
+  .signup button {
+    padding: 8px 16px;
+    font-weight: bold;
+    background: #51ff00;
+    cursor: pointer;
+  }
+
+  .signup button:hover {
+    background: #3fcc00;
+  }
+
+  .signup button:disabled {
+    cursor: wait;
+    opacity: 0.5;
+  }
+
+  .signup[hidden],
+  .signup-message:empty {
+    display: none;
+  }
 </style>
 
 </head>
@@ -165,6 +220,16 @@ We designed these challenges around real problems we've faced while building and
 * Active challenges are still expected to be difficult
 * Archived challenges are (mostly) solved problems
 </p>
+
+<div class="divider"></div>
+<h2 class="signup-title">Get an email for new challenges</h2>
+<form class="signup" id="signup">
+  <input id="signup-email" aria-label="Email address" type="email" autocomplete="email" placeholder="you@example.com" maxlength="256" required>
+  <input id="signup-github" aria-label="GitHub username (optional)" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="GitHub (optional)" maxlength="40">
+  <button type="submit">Get notified</button>
+</form>
+<p class="signup-message" id="signup-success" role="status"></p>
+<p class="signup-message" id="signup-error" role="alert"></p>
 
 <div class="divider"></div>
 <h2 id="pcbgolf_challenge">
@@ -606,6 +671,68 @@ Within that audience, feel free to target a more specific subset, such as Rivian
 </details>
 
 <script>
+  const signupForm = document.getElementById('signup');
+  const signupSuccess = document.getElementById('signup-success');
+  const signupError = document.getElementById('signup-error');
+
+  function subscribe(email, github) {
+    return new Promise((resolve, reject) => {
+      const callbackName = `mailchimpSignup_${Math.random().toString(36).slice(2, 11)}`;
+      const script = document.createElement('script');
+      const params = new URLSearchParams({
+        u: 'e127cf7151180db2b566d880b',
+        id: 'f150bd2a9c',
+        EMAIL: email,
+        SOURCE: location.pathname,
+        c: callbackName,
+        'group[54660][32]': '1',  // Events and challenges
+      });
+      if (github) params.set('GITHUB', github);
+
+      function cleanUp() {
+        script.remove();
+        delete window[callbackName];
+      }
+
+      window[callbackName] = response => {
+        cleanUp();
+        if (response.result === 'success' || /already subscribed/i.test(response.msg || '')) {
+          resolve();
+        } else {
+          const element = document.createElement('div');
+          element.innerHTML = response.msg ?? '';
+          // Mailchimp prefixes errors with the field index, e.g. "0 - Enter a real email"
+          reject(new Error(element.textContent.replace(/^\s*\d+\s*-\s*/, '').trim() || 'Please try again.'));
+        }
+      };
+
+      script.onerror = () => {
+        cleanUp();
+        reject(new Error('Could not connect. Please try again.'));
+      };
+
+      script.src = `https://p.comma.ai/subscribe/post?${params}`;
+      document.body.appendChild(script);
+    });
+  }
+
+  signupForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = signupForm.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Signing up...';
+    signupError.textContent = '';
+    try {
+      await subscribe(signupForm.querySelector('#signup-email').value.trim(), signupForm.querySelector('#signup-github').value.trim().replace(/^@/, ''));
+      signupForm.hidden = true;
+      signupSuccess.textContent = "You're signed up! We'll email you when we launch a new challenge.";
+    } catch (error) {
+      signupError.textContent = error.message;
+      button.disabled = false;
+      button.textContent = 'Get notified';
+    }
+  });
+
   document.querySelectorAll('.header-anchor').forEach(anchor => {
     const originalText = anchor.textContent;
     const originalLabel = anchor.getAttribute('aria-label');
