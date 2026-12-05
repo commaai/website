@@ -68,13 +68,13 @@
                 <span class:sale-price={FOUR_SALE} class:type-strong={FOUR_SALE}>${FOUR_PRICE}</span>
               </span>
               <span class="muted">or ${FOUR_PRICE - FOUR_TRADE_IN_CREDIT - NO_HARNESS_DISCOUNT} after trade-in of any <span translate="no">comma</span> device</span>
-              <div class="muted installments">
-                <ShopPayInstallments split inline amount={FOUR_PRICE} onCheckout={() => goto("/shop/comma-four")} />
-              </div>
             </hgroup>
             <LinkButton href="/shop/comma-four" style="secondary" fullWidth>
               Buy now
             </LinkButton>
+            <div class="type-small muted installments">
+              <ShopPayInstallments split inline amount={FOUR_PRICE} onCheckout={() => goto("/shop/comma-four")} />
+            </div>
             <p class="type-large">
               Works with {vehicleCountText} cars from 27 brands.
               <a class="highlight muted" href="/vehicles">Is your car compatible?</a>
@@ -364,15 +364,21 @@
           }
         }
 
-        & .installments {
-          --installments-rest-font-size: var(--text-base); /* type deviation: D3, ShopPay's size API into its shadow root */
-          margin-top: 0.25rem;
-        }
-
       }
 
       & p {
         color: white;
+      }
+
+      & .installments {
+        --installments-rest-font-size: var(--text-sm); /* type deviation: D3, ShopPay's size API into its shadow root */
+        margin-top: 1rem;
+
+        & + p {
+          align-self: stretch;
+          border-top: 1px solid rgba(255, 255, 255, 0.25);
+          padding-top: 1rem;
+        }
       }
 
       & .muted {
@@ -443,6 +449,12 @@
       & .trait:last-of-type {
         border-bottom: none;
       }
+    }
+  }
+
+  @media only screen and (max-width: 1160px) {
+    .installments :global(.split) {
+      justify-content: center;
     }
   }
 
