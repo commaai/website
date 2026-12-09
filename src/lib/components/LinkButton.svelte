@@ -94,17 +94,20 @@
   }
 
   .primary {
+    --color-foreground: white;
     background-color: black;
-    color: white;
+    color: var(--color-foreground);
   }
 
   .secondary {
+    --color-foreground: black;
     background-color: white;
-    color: black;
+    color: var(--color-foreground);
   }
 
   .accent {
+    --color-foreground: black;
     background-color: var(--color-accent);
-    color: black;
+    color: var(--color-foreground);
   }
 </style>
