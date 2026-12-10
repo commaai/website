@@ -112,6 +112,27 @@
         'Complete our <a href="/leaderboard#content_challenge">content challenge</a> and reach out to <a href="mailto:work@comma.ai">work@comma.ai</a> with your submission.',
     },
     {
+      title: "Accounting & Operations",
+      team: "operations",
+      location: "On-site in San Diego, CA",
+      description: `
+        You'll handle accounting for comma and <a href="https://tinygrad.org">tinygrad</a>, help run
+        our online stores, and tackle everything from compliance paperwork to random operational problems.
+        <br /><br />
+        This isn't a corporate finance job. We want someone who loves spreadsheets, catches the
+        things that don't add up, and finds better ways to track finances and automate repetitive work.
+      `,
+      qualifications: [
+        "Solid accounting fundamentals and hands-on bookkeeping experience",
+        "Really good with spreadsheets",
+        "Experience with QuickBooks or similar accounting software",
+        "Detail-oriented and good at catching things that don't add up",
+        "Resourceful, independent, and happy to do the work yourself",
+      ],
+      howToApply:
+        'Email <a href="mailto:work@comma.ai">work@comma.ai</a> with your resume and a brief description of the most useful spreadsheet or tool you\'ve built.',
+    },
+    {
       title: "FPGA & Embedded Engineer",
       team: "hardware",
       location: "On-site in San Diego, CA",
