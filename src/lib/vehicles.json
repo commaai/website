@@ -4322,7 +4322,7 @@
       "video": "",
       "setup_video": "",
       "harness_connector": "Toyota A",
-      "detail_sentence": "openpilot upgrades your <strong>Toyota Corolla Cross Hybrid (Taiwan only)</strong> with automated lane centering and adaptive cruise control <strong>while driving above 17 mph</strong>. Traffic light and stop sign handling is also available in <a href='https://blog.comma.ai/090release/#experimental-mode' target='_blank' class='highlight'>Experimental mode</a>.",
+      "detail_sentence": "openpilot upgrades your <strong>Toyota Corolla Cross Hybrid (Taiwan only)</strong> with automated lane centering <strong>at all speeds</strong>, and adaptive cruise control <strong>that automatically resumes from a stop</strong>. Traffic light and stop sign handling is also available in <a href='https://blog.comma.ai/090release/#experimental-mode' target='_blank' class='highlight'>Experimental mode</a>.",
       "footnotes": [
       ],
       "setup_notes": [
