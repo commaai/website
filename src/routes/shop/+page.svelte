@@ -31,7 +31,7 @@
   const componentOrder = [
     'car-harness', 'replacement-mounts', 'red-panda', 'harness-connector',
     'harness-box', 'obd-c-cable', 'comma-power', 'comma-prime-sim',
-    'panda-jungle', 'comma-ai-hoodie', 'comma-ai-beanie',
+    'panda-jungle', 'openpilot-hoodie', 'openpilot-t-shirt', 'openpilot-hat', 'comma-ai-hoodie', 'comma-ai-beanie',
     'comma-ai-t-shirt', 'comma-power-extender', 'comma-device-screen',
   ];
 

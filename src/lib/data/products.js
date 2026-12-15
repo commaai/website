@@ -555,7 +555,8 @@ export const products = {
     category: "accessories",
     price: "$35",
     images: [
-      "/src/lib/images/products/openpilot-hat/hat.jpg"
+      "/src/lib/images/products/openpilot-hat/hat.jpg",
+      "/src/lib/images/products/openpilot-hat/front.jpg"
     ],
     notes: [],
     description: `
