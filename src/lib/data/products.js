@@ -527,7 +527,12 @@ export const products = {
     notes: [],
     description: `
       <strong class="type-h5">Description</strong>
-      <p>openpilot 1.0 hoodie.</p>
+      <p>
+        A really nice heavyweight hoodie to celebrate the release of openpilot 1.0.
+        Made from a 450 GSM cotton blend, it's thick, warm, and soft on the inside.
+        Black with embroidered artwork on both the front and back.
+      </p>
+      <p>Men's standard fit. Available in XS–XXL. Limited edition.</p>
     `.trim()
   },
 
@@ -544,7 +549,12 @@ export const products = {
     notes: [],
     description: `
       <strong class="type-h5">Description</strong>
-      <p>openpilot 1.0 t-shirt.</p>
+      <p>
+        End to end. Our openpilot 1.0 T-shirt features original artwork inspired by end-to-end driving,
+        incorporating pixel art, binary code, and the abstract from our research paper.
+        Screen-printed on a high-quality black 100% Supima cotton tee.
+      </p>
+      <p>The world is beautiful. Open source everything.</p>
     `.trim()
   },
 
@@ -560,7 +570,11 @@ export const products = {
     notes: [],
     description: `
       <strong class="type-h5">Description</strong>
-      <p>openpilot 1.0 hat.</p>
+      <p>
+        Classic black dad hat with embroidered openpilot 1.0 branding.
+        Made from 100% cotton with a relaxed, low-profile fit and an adjustable metal buckle closure.
+        One size fits most.
+      </p>
     `.trim()
   },
 
