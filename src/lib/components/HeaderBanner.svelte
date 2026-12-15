@@ -9,7 +9,7 @@
     <strong>is here.</strong>
   </a>
   <a href="/shop/comma-four" class="upgrade">
-    Trade in your old device for <b>${FOUR_TRADE_IN_CREDIT}</b> off a comma four <u>Upgrade ⟶</u>
+    Trade in your old device for <b>${FOUR_TRADE_IN_CREDIT}</b> off comma four <u>Upgrade ⟶</u>
   </a>
 </div>
 
