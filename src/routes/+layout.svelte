@@ -18,6 +18,7 @@
   import ExternalIcon from "$lib/icons/ui/external.svg?raw";
 
   import { createCart, updateCart } from '$lib/utils/shopify';
+  import HeaderBanner from '$lib/components/HeaderBanner.svelte';
   import { printConsoleBanner } from '$lib/utils/console';
   import { getReferralCode } from '$lib/utils/referral';
 
@@ -109,6 +110,8 @@
     </div>
   </div>
 </header>
+
+<HeaderBanner />
 
 {#if $showCart}
   <ShoppingCart
