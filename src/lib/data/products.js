@@ -519,7 +519,7 @@ export const products = {
     id: "gid://shopify/Product/8627408011327",
     route: "/shop/openpilot-hoodie",
     category: "accessories",
-    price: "$DROP_IN_PRICE",
+    price: "$95",
     images: [
       "/src/lib/images/products/openpilot-hoodie/front.jpg",
       "/src/lib/images/products/openpilot-hoodie/back.jpg"
@@ -536,7 +536,7 @@ export const products = {
     id: "gid://shopify/Product/8627407716415",
     route: "/shop/openpilot-t-shirt",
     category: "accessories",
-    price: "$DROP_IN_PRICE",
+    price: "$50",
     images: [
       "/src/lib/images/products/openpilot-t-shirt/front.jpg",
       "/src/lib/images/products/openpilot-t-shirt/back.jpg"
@@ -553,7 +553,7 @@ export const products = {
     id: "gid://shopify/Product/8627407487039",
     route: "/shop/openpilot-hat",
     category: "accessories",
-    price: "$DROP_IN_PRICE",
+    price: "$35",
     images: [
       "/src/lib/images/products/openpilot-hat/hat.jpg"
     ],
