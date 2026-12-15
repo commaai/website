@@ -514,9 +514,59 @@ export const products = {
     `.trim()
   },
 
+  "openpilot-hoodie": {
+    title: "openpilot 1.0 hoodie",
+    id: "gid://shopify/Product/8627408011327",
+    route: "/shop/openpilot-hoodie",
+    category: "accessories",
+    price: "$DROP_IN_PRICE",
+    images: [
+      "/src/lib/images/products/openpilot-hoodie/front.jpg",
+      "/src/lib/images/products/openpilot-hoodie/back.jpg"
+    ],
+    notes: [],
+    description: `
+      <strong class="type-h5">Description</strong>
+      <p>openpilot 1.0 hoodie.</p>
+    `.trim()
+  },
+
+  "openpilot-t-shirt": {
+    title: "openpilot 1.0 t-shirt",
+    id: "gid://shopify/Product/8627407716415",
+    route: "/shop/openpilot-t-shirt",
+    category: "accessories",
+    price: "$DROP_IN_PRICE",
+    images: [
+      "/src/lib/images/products/openpilot-t-shirt/front.jpg",
+      "/src/lib/images/products/openpilot-t-shirt/back.jpg"
+    ],
+    notes: [],
+    description: `
+      <strong class="type-h5">Description</strong>
+      <p>openpilot 1.0 t-shirt.</p>
+    `.trim()
+  },
+
+  "openpilot-hat": {
+    title: "openpilot 1.0 hat",
+    id: "gid://shopify/Product/8627407487039",
+    route: "/shop/openpilot-hat",
+    category: "accessories",
+    price: "$DROP_IN_PRICE",
+    images: [
+      "/src/lib/images/products/openpilot-hat/hat.jpg"
+    ],
+    notes: [],
+    description: `
+      <strong class="type-h5">Description</strong>
+      <p>openpilot 1.0 hat.</p>
+    `.trim()
+  },
+
   "comma-four-trade-in": {
     title: "comma four trade-in",
-    id: "gid://shopify/Product/7966994202687",
+    id: "gid://shopify/Product/8627259441215",
   },
 
   "body": {
