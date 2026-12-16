@@ -533,6 +533,7 @@ export const products = {
         Black with embroidered artwork on both the front and back.
       </p>
       <p>Men's standard fit. Available in XS–XXL. Limited edition.</p>
+      <p><em>Some sizes are currently out of stock but available to order. Shipping times may vary depending on size availability.</em></p>
     `.trim()
   },
 
@@ -550,11 +551,11 @@ export const products = {
     description: `
       <strong class="type-h5">Description</strong>
       <p>
-        End to end. Our openpilot 1.0 T-shirt features original artwork inspired by end-to-end driving,
-        incorporating pixel art, binary code, and the abstract from our research paper.
-        Screen-printed on a high-quality black 100% Supima cotton tee.
+        End to end. Pixel art, binary code, and the abstract from our research paper,
+        screen-printed on a black 100% Supima cotton T-shirt to celebrate the release of openpilot 1.0.
       </p>
       <p>The world is beautiful. Open source everything.</p>
+      <p><em>Some sizes are currently out of stock but available to order. Shipping times may vary depending on size availability.</em></p>
     `.trim()
   },
 
