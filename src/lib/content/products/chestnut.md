@@ -17,7 +17,7 @@ The chestnut product guide covers the included parts, GPU installation, power co
 
 ## Using chestnut
 
-If you bought a ready-to-drive chestnut, you must use the `release-chestnut` branch on your comma four to take advantage of the latest big models.
+chestnut runs the big models on the `nightly-chestnut` branch. Install it on your comma four as custom software from `installer.comma.ai/commaai/nightly-chestnut`.
 
 ## chestnut troubleshooting
 
