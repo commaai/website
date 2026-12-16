@@ -425,9 +425,10 @@
           question: 'Will installing a comma device void my warranty?',
           answer: `
             <p>
-              From the <a href="https://consumer.ftc.gov/consumer-alerts/2022/07/ftc-says-companies-warranty-restrictions-were-illegal">FTC website</a>: "companies can't void your
-              warranty or deny warranty coverage solely because you use a part made by
-              another company."
+              From the <a href="https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts">FTC website</a>: "Your warranty stays in effect if you use
+              aftermarket or recycled parts. The manufacturer or dealer must prove the
+              aftermarket or recycled part caused the damage before they can deny warranty
+              coverage."
             </p>
           `
         }, {
