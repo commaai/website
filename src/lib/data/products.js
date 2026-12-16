@@ -543,8 +543,8 @@ export const products = {
     category: "accessories",
     price: "$50",
     images: [
-      "/src/lib/images/products/openpilot-t-shirt/front.jpg",
-      "/src/lib/images/products/openpilot-t-shirt/back.jpg"
+      "/src/lib/images/products/openpilot-t-shirt/back.jpg",
+      "/src/lib/images/products/openpilot-t-shirt/front.jpg"
     ],
     notes: [],
     description: `
