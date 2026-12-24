@@ -394,7 +394,9 @@
               </div>
               <p class="type-lead">
                 Connect chestnut to vehicle power and plug the USB cable into
-                your comma four.
+                your comma four. Then install the nightly-chestnut branch
+                on your comma four as custom software from
+                installer.comma.ai/commaai/nightly-chestnut.
               </p>
             </div>
           </article>
