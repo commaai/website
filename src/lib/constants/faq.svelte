@@ -235,7 +235,7 @@
             Supported speeds vary depending on the car. Please reference the supported
             car list for vehicle specific speed limitations. Maximum speed is the same
             as the maximum speed that stock ACC can be set to (car dependent) with a
-            hard limit at ~92mph.
+            hard limit at ~90mph.
           `
         }, {
           question: 'Does openpilot work outside of the United States of America?',
@@ -425,10 +425,10 @@
           question: 'Will installing a comma device void my warranty?',
           answer: `
             <p>
-              From the <a href="https://www.consumer.ftc.gov/articles/0138-auto-warranties-routine-maintenance">FTC website</a>: "Simply using an aftermarket or recycled part does not
-              void your warranty. The Magnuson-Moss Warranty Act makes it illegal for
-              companies to void your warranty or deny coverage under the warranty simply
-              because you used an aftermarket or recycled part."
+              From the <a href="https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts">FTC website</a>: "Your warranty stays in effect if you use
+              aftermarket or recycled parts. The manufacturer or dealer must prove the
+              aftermarket or recycled part caused the damage before they can deny warranty
+              coverage."
             </p>
           `
         }, {
